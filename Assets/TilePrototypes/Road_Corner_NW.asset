@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72c68b8ad6f4f452da965a602e773b66, type: 3}
+  m_Name: Road_Corner_NW
+  m_EditorClassIdentifier: 
+  tileName: Road_Corner_NW
+  prefab: {fileID: 7176498603348794063, guid: fc9252ee68d424dbea3aa93760809637, type: 3}
+  weight: 1
+  rotationDegrees: 0
+  useCustomScale: 0
+  customScale: 1
+  northSocket: 1
+  eastSocket: 2
+  southSocket: 2
+  westSocket: 1
+  tileType: 2
