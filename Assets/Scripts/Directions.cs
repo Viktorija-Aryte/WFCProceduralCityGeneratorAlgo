@@ -24,10 +24,10 @@ public static class DirectionExtensions
     {
         switch (dir)
         {
-            case Direction.North: return Vector3.forward;  // (0, 0, 1)
-            case Direction.East:  return Vector3.right;    // (1, 0, 0)
-            case Direction.South: return Vector3.back;     // (0, 0, -1)
-            case Direction.West:  return Vector3.left;     // (-1, 0, 0)
+            case Direction.North: return Vector3.forward;//(0, 0, 1)
+            case Direction.East:  return Vector3.right;//(1, 0, 0)
+            case Direction.South: return Vector3.back;//(0, 0, -1)
+            case Direction.West:  return Vector3.left;//(-1, 0, 0)
             default: return Vector3.zero;
         }
     }

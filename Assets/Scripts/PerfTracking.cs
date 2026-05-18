@@ -21,15 +21,12 @@ public class PerfTracking : MonoBehaviour
     public string GetFormattedReport()
     {
         return $@"
-╔══════════════════════════════════════╗
-║     PERFORMANCE METRICS REPORT       ║
-╠══════════════════════════════════════╣
-║ Total Execution Time: {totalExecutionTime:F3} seconds
-║ Total Objects: {totalObjects}
-║ Peak Memory: {FormatBytes(peakMemoryBytes)}
-║ Objects/Second: {objectsPerSecond:F2}
-║ Avg Time/Object: {avgTimePerObject * 1000:F3} ms
-╚══════════════════════════════════════╝";
+Total Execution Time: {totalExecutionTime:F3} seconds
+Total Objects: {totalObjects}
+Peak Memory: {FormatBytes(peakMemoryBytes)}
+obj/s: {objectsPerSecond:F2}
+ms/obj: {avgTimePerObject * 1000:F3} ms
+";
     }
 
     private string FormatBytes(long bytes)

@@ -32,8 +32,6 @@ public class CityGenerator : MonoBehaviour
     [Header("Show performance Tracking")]
     [SerializeField] private bool trackPerformance = true;
     [SerializeField] private bool logPerformanceToConsole = true;
-    [SerializeField] private bool showPerformanceUI = true;
-    
     
     
     private WaveFunctionCollapse wfc;
@@ -42,13 +40,13 @@ public class CityGenerator : MonoBehaviour
 
     private Dictionary<GameObject, Bounds> prefabBounds = new Dictionary<GameObject, Bounds>();
     
-    // Performance tracking
+   #region perf_tracking
     private PerfTracking lastMetrics;
     private Stopwatch performanceStopwatch;
     private long initialMemory;
     private long peakMemory;
     private int objectCount;
-
+    #endregion
     void Start()
     {
         GenerateCity();
@@ -65,16 +63,14 @@ public class CityGenerator : MonoBehaviour
         if (cityContainer != null)
             DestroyImmediate(cityContainer);
 
-        cityContainer = new GameObject("Generated City");
+        cityContainer = new GameObject("City");
         cityContainer.transform.SetParent(transform);
 
         int useSeed = randomSeed ? Random.Range(0, 100000) : seed;
-        Debug.Log($"Generating city with seed: {useSeed}");
         heightRand = new System.Random(useSeed);
 
         prefabBounds.Clear();
         
-        // Start timing WFC
         if (trackPerformance) performanceStopwatch.Start();
         
         wfc = new WaveFunctionCollapse(gridWidth, gridHeight, tilePrototypes, useSeed);
@@ -82,10 +78,9 @@ public class CityGenerator : MonoBehaviour
 
         if (success)
         {
-            Debug.Log("City generation successful!");
+            Debug.Log("good");
             InstantiateTiles();
             
-            // Stop timing and finalize metrics
             if (trackPerformance)
             {
                 FinalizePerformanceTracking();
@@ -93,7 +88,7 @@ public class CityGenerator : MonoBehaviour
         }
         else
         {
-            Debug.LogError("City generation failed!");
+            Debug.LogError("bad");
             if (trackPerformance)
             {
                 performanceStopwatch.Stop();
@@ -151,7 +146,6 @@ public class CityGenerator : MonoBehaviour
                     
                     if (useWrapperForRotation)
                     {
-                        // Method 1: Use wrapper (more reliable)
                         GameObject tileWrapper = new GameObject($"{tile.tileName} ({x}, {y}) [{tile.rotationDegrees}°]");
                         tileWrapper.transform.SetParent(cityContainer.transform);
                         tileWrapper.transform.position = position;
@@ -180,7 +174,6 @@ public class CityGenerator : MonoBehaviour
                     }
                     else
                     {
-                        // Method 2: Direct rotation
                         Quaternion rotation = Quaternion.Euler(0, tile.rotationDegrees, 0);
                         GameObject tileObject = Instantiate(tile.prefab, position, rotation, cityContainer.transform);
                         tileObject.name = $"{tile.tileName} ({x}, {y}) [{tile.rotationDegrees}°]";
@@ -192,23 +185,15 @@ public class CityGenerator : MonoBehaviour
                             UpdatePeakMemory();
                         }
                     }
-                    
-                    if (showRotationDebug && tile.rotationDegrees != 0)
-                    {
-                        Debug.Log($"Placed {tile.tileName} at ({x},{y}) with rotation {tile.rotationDegrees}°");
-                    }
                 }
             }
         }
-        
-        Debug.Log($"Instantiated {gridWidth * gridHeight} tiles with scale factor: {scaleFactor}");
     }
     private Bounds GetPrefabBounds(GameObject prefab)
     {
         if (prefabBounds.ContainsKey(prefab))
             return prefabBounds[prefab];
-
-        // Temporarily instantiate to get bounds
+        
         GameObject temp = Instantiate(prefab);
         temp.transform.position = Vector3.zero;
         temp.transform.rotation = Quaternion.identity;
@@ -227,7 +212,7 @@ public class CityGenerator : MonoBehaviour
         
         if (renderers.Length == 0)
         {
-            Debug.LogWarning($"No renderers found on {obj.name}, using default bounds");
+            Debug.LogWarning("using default bounds");
             return new Bounds(Vector3.zero, Vector3.one * prefabDesignSize);
         }
 
@@ -278,24 +263,20 @@ public class CityGenerator : MonoBehaviour
             {
                 Vector3 center = new Vector3(x * tileSize, 0, y * tileSize);
                 
-                // Draw grid
                 Gizmos.color = Color.gray;
                 Gizmos.DrawWireCube(center, new Vector3(tileSize * 0.9f, 0.1f, tileSize * 0.9f));
 
                 TilePrototype tile = wfc.GetTile(x, y);
                 if (tile != null)
                 {
-                    // Draw tile
                     Gizmos.color = GetColorForTileType(tile.tileType);
                     Gizmos.DrawCube(center, new Vector3(tileSize * 0.8f, 0.1f, tileSize * 0.8f));
-
-                    // Draw direction indicators
+                    
                     DrawConnectionGizmo(center, tile, Direction.North);
                     DrawConnectionGizmo(center, tile, Direction.East);
                     DrawConnectionGizmo(center, tile, Direction.South);
                     DrawConnectionGizmo(center, tile, Direction.West);
                     
-                    // Draw rotation indicator
                     if (showRotationDebug && tile.rotationDegrees != 0)
                     {
                         Gizmos.color = Color.yellow;
@@ -339,7 +320,7 @@ public class CityGenerator : MonoBehaviour
                 return new Color(0.4f, 0.7f, 0.4f);
         }
     }
-
+    //easier for tile prototypes
 #if UNITY_EDITOR
     [ContextMenu("Auto-Populate Prototypes")]
     private void AutoPopulatePrototypes()

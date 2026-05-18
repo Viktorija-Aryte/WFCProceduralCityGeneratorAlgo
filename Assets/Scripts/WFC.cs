@@ -104,8 +104,6 @@ public class WaveFunctionCollapse
         while (stack.Count > 0)
         {
             Vector2Int current = stack.Pop();
-            
-            // Check all 4 cardinal directions
             foreach (Direction dir in System.Enum.GetValues(typeof(Direction)))
             {
                 Vector2Int neighborPos = current + dir.ToVector();
